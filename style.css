@@ -2,7 +2,11 @@
    NOVATEC AyR - HOJA DE ESTILOS PROFESIONAL CON TRANSPARENCIAS & ACCESIBILIDAD (A11Y)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. VARIABLES CSS GLOBALES
+   -------------------------------------------------------------------------- */
 :root {
+    /* Paleta Principal Corporativa */
     --primary-color: #0b2545;
     --primary-light: #134074;
     --accent-blue: #00d2ff;
@@ -10,6 +14,7 @@
     --secondary-color: #10b981;
     --secondary-hover: #059669;
     
+    /* Colores Neutros y Estructura */
     --bg-gradient-1: #eef2f5;
     --bg-gradient-2: #dbe4ee;
     --text-primary: #1e293b;
@@ -17,6 +22,7 @@
     --text-muted: #64748b;
     --white: #ffffff;
     
+    /* Transparencias & EFECTOS DE CRISTAL (Glassmorphism) */
     --glass-bg: rgba(255, 255, 255, 0.72);
     --glass-bg-hover: rgba(255, 255, 255, 0.88);
     --glass-border: rgba(255, 255, 255, 0.6);
@@ -24,10 +30,12 @@
     --glass-shadow-hover: 0 20px 40px 0 rgba(0, 210, 255, 0.18);
     --glass-blur: blur(14px);
     
+    /* Transparencias para Imágenes */
     --img-wrap-bg: rgba(11, 37, 69, 0.04);
     --img-overlay-glass: linear-gradient(180deg, rgba(11, 37, 69, 0.1) 0%, rgba(11, 37, 69, 0.7) 100%);
     --img-border-glow: 1px solid rgba(0, 210, 255, 0.3);
     
+    /* Accesibilidad Escalado por Defecto */
     --font-scale: 1;
     --base-font-size: 16px;
     --font-family-main: 'Poppins', system-ui, -apple-system, sans-serif;
@@ -35,10 +43,14 @@
     --border-radius-md: 14px;
     --border-radius-sm: 8px;
     
+    /* Enfoque Accesible */
     --focus-ring: 3px solid #00d2ff;
     --focus-offset: 4px;
 }
 
+/* --------------------------------------------------------------------------
+   2. REGLAS BASE & ACCESIBILIDAD GENERAL
+   -------------------------------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
@@ -60,6 +72,7 @@ body {
     min-height: 100vh;
 }
 
+/* Enlace Salto Accesible */
 .skip-link {
     position: absolute;
     top: -100px;
@@ -79,6 +92,7 @@ body {
     outline: var(--focus-ring);
 }
 
+/* Utilidades para lectores de pantalla */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -91,11 +105,15 @@ body {
     border: 0;
 }
 
+/* Indicadores de Enfoque Teclado Visibles */
 :focus-visible {
     outline: var(--focus-ring);
     outline-offset: var(--focus-offset);
 }
 
+/* --------------------------------------------------------------------------
+   3. ESTILOS DE CRISTAL / TRANSPARENCIA (GLASSMORPHISM)
+   -------------------------------------------------------------------------- */
 .glass-card {
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
@@ -122,6 +140,9 @@ body {
     transition: background 0.3s ease, transform 0.3s ease;
 }
 
+/* --------------------------------------------------------------------------
+   4. CABECERA & NAVEGACIÓN SUPERIOR
+   -------------------------------------------------------------------------- */
 .main-header {
     position: sticky;
     top: 0;
@@ -188,6 +209,7 @@ body {
     color: var(--accent-blue);
 }
 
+/* Menú de Navegación */
 .nav-menu ul {
     display: flex;
     list-style: none;
@@ -210,16 +232,15 @@ body {
 }
 
 .nav-menu a:hover,
-.nav-menu a:focus-visible {
+.nav-menu a:focus-visible,
+.nav-menu a.active {
     color: var(--white);
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.18);
 }
 
-.nav-menu a.nav-active {
-    background: rgba(0, 210, 255, 0.22);
-    color: var(--accent-blue);
+.nav-menu a.active {
     font-weight: 600;
-    border: 1px solid rgba(0, 210, 255, 0.4);
+    border-bottom: 2px solid var(--accent-blue);
 }
 
 .nav-cta {
@@ -253,6 +274,7 @@ body {
     transform: translateY(-2px);
 }
 
+/* Botón Hamburguesa Móvil */
 .menu-toggle {
     display: none;
     background: transparent;
@@ -271,6 +293,9 @@ body {
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+/* --------------------------------------------------------------------------
+   5. SECCIÓN HERO
+   -------------------------------------------------------------------------- */
 .hero-section {
     position: relative;
     padding: 90px 24px 70px;
@@ -279,6 +304,10 @@ body {
     color: var(--white);
     overflow: hidden;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.page-hero {
+    padding: 70px 24px 50px;
 }
 
 .hero-backdrop {
@@ -335,6 +364,7 @@ body {
     flex-wrap: wrap;
 }
 
+/* Botones Principales */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -372,10 +402,18 @@ body {
     transform: translateY(-2px);
 }
 
+.btn-large {
+    padding: 16px 36px;
+    font-size: 1.08rem;
+}
+
 .btn-full {
     width: 100%;
 }
 
+/* --------------------------------------------------------------------------
+   6. CONTENEDOR PRINCIPAL & SECCIONES
+   -------------------------------------------------------------------------- */
 .content-container {
     max-width: 1200px;
     margin: 40px auto;
@@ -415,6 +453,13 @@ body {
     margin-right: auto;
 }
 
+.margin-top-30 {
+    margin-top: 30px;
+}
+
+/* --------------------------------------------------------------------------
+   7. GRID DE SERVICIOS
+   -------------------------------------------------------------------------- */
 .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -448,6 +493,9 @@ body {
     font-size: 0.95rem;
 }
 
+/* --------------------------------------------------------------------------
+   8. GALERÍA DE IMÁGENES CON EFECTOS DE TRANSPARENCIA PROFESIONAL
+   ========================================================================== */
 .media-section {
     position: relative;
 }
@@ -580,6 +628,7 @@ body {
     line-height: 1.5;
 }
 
+/* Lista de Videos */
 .videos-container h3 {
     font-size: 1.3rem;
     color: var(--primary-color);
@@ -627,6 +676,9 @@ body {
     font-size: 0.85rem;
 }
 
+/* --------------------------------------------------------------------------
+   9. VISOR LIGHTBOX TRANSPARENTE PARA IMÁGENES
+   -------------------------------------------------------------------------- */
 .lightbox-overlay {
     position: fixed;
     inset: 0;
@@ -713,42 +765,128 @@ body {
     text-align: center;
 }
 
-.testimonials-grid {
+/* --------------------------------------------------------------------------
+   10. ESTADÍSTICAS Y TARJETAS DE TESTIMONIOS CON AVATARES & CLIENTE VERIFICADO
+   ========================================================================== */
+.stats-section {
+    padding: 28px 35px;
+    margin-bottom: 35px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    text-align: center;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.testimonials-grid,
+.testimonials-preview-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
     margin-bottom: 35px;
 }
 
+.testimonial-header-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.author-avatar.gradient-1 { background: linear-gradient(135deg, #00d2ff, #0066ff); }
+.author-avatar.gradient-2 { background: linear-gradient(135deg, #10b981, #059669); }
+.author-avatar.gradient-3 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+.author-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-author {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.verified-badge {
+    font-size: 0.76rem;
+    color: #059669;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .testimonial-stars {
     color: #f59e0b;
-    font-size: 1.2rem;
-    margin-bottom: 12px;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
 }
 
 .testimonial-text {
     font-style: italic;
     color: var(--text-primary);
-    margin-bottom: 14px;
-    font-size: 0.98rem;
+    margin-bottom: 12px;
+    font-size: 0.96rem;
+    line-height: 1.5;
 }
 
-.testimonial-author {
-    color: var(--primary-color);
+.testimonial-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: block;
+}
+
+.form-intro-text {
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+}
+
+.form-response {
+    margin-top: 15px;
+    padding: 14px;
+    border-radius: var(--border-radius-sm);
     font-weight: 600;
     font-size: 0.95rem;
 }
 
-.add-testimonial-container {
-    margin-top: 20px;
-}
-
-.add-testimonial-container h3 {
-    color: var(--primary-color);
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-}
-
+/* --------------------------------------------------------------------------
+   11. FORMULARIO Y CONTACTO
+   -------------------------------------------------------------------------- */
 .form-row {
     display: flex;
     gap: 20px;
@@ -848,6 +986,9 @@ body {
 .social-btn.wa { background: #25d366; }
 .social-btn.tk { background: #000000; }
 
+/* --------------------------------------------------------------------------
+   12. MENÚ DE ACCESIBILIDAD (A11Y) - EN LA PARTE FINAL DE LA PÁGINA WEB
+   ========================================================================== */
 .a11y-section {
     background: rgba(11, 37, 69, 0.92) !important;
     backdrop-filter: blur(18px) !important;
@@ -960,6 +1101,34 @@ body {
     color: #fff;
 }
 
+.quick-a11y-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 999;
+    background: var(--primary-color);
+    color: var(--white);
+    border: 2px solid var(--accent-blue);
+    padding: 12px 18px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.quick-a11y-btn:hover {
+    transform: scale(1.08);
+    background: var(--primary-light);
+}
+
+/* --------------------------------------------------------------------------
+   13. BOTÓN DE WHATSAPP FLOTANTE
+   -------------------------------------------------------------------------- */
 .whatsapp-btn-floating {
     position: fixed;
     bottom: 30px;
@@ -1005,6 +1174,9 @@ body {
     opacity: 1;
 }
 
+/* --------------------------------------------------------------------------
+   14. PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
 .main-footer {
     background: #061527;
     color: rgba(255, 255, 255, 0.8);
@@ -1028,18 +1200,9 @@ body {
     margin-top: 4px;
 }
 
-.footer-a11y-link a {
-    color: var(--accent-blue);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.9rem;
-}
-
-.footer-a11y-link a:hover {
-    text-decoration: underline;
-}
-
-/* Modo Alto Contraste */
+/* --------------------------------------------------------------------------
+   15. ESTILOS DE ACCESIBILIDAD DINÁMICOS
+   ========================================================================== */
 body.a11y-high-contrast {
     background: #000000 !important;
     color: #ffffff !important;
@@ -1064,14 +1227,17 @@ body.a11y-high-contrast h3,
 body.a11y-high-contrast h4,
 body.a11y-high-contrast strong,
 body.a11y-high-contrast .brand-name,
-body.a11y-high-contrast .a11y-label {
+body.a11y-high-contrast .a11y-label,
+body.a11y-high-contrast .stat-number,
+body.a11y-high-contrast .testimonial-author {
     color: #ffff00 !important;
 }
 
 body.a11y-high-contrast p,
 body.a11y-high-contrast span,
 body.a11y-high-contrast figcaption,
-body.a11y-high-contrast label {
+body.a11y-high-contrast label,
+body.a11y-high-contrast .stat-label {
     color: #ffffff !important;
 }
 
@@ -1096,7 +1262,7 @@ body.a11y-high-contrast .form-select {
     border: 2px solid #ffff00 !important;
 }
 
-/* Modo Oscuro */
+/* Modo Oscuro Elegante */
 body.a11y-dark-mode {
     background: #0f172a !important;
     color: #f1f5f9 !important;
@@ -1117,12 +1283,15 @@ body.a11y-dark-mode h1,
 body.a11y-dark-mode h2,
 body.a11y-dark-mode h3,
 body.a11y-dark-mode .service-card h3,
-body.a11y-dark-mode .figure-caption h3 {
+body.a11y-dark-mode .figure-caption h3,
+body.a11y-dark-mode .stat-number,
+body.a11y-dark-mode .testimonial-author {
     color: #38bdf8 !important;
 }
 
 body.a11y-dark-mode p,
-body.a11y-dark-mode label {
+body.a11y-dark-mode label,
+body.a11y-dark-mode .stat-label {
     color: #cbd5e1 !important;
 }
 
@@ -1133,6 +1302,7 @@ body.a11y-dark-mode .form-select {
     border-color: rgba(255, 255, 255, 0.2) !important;
 }
 
+/* Resaltar Enlaces */
 body.a11y-highlight-links a {
     background: #ffff00 !important;
     color: #000000 !important;
@@ -1142,6 +1312,7 @@ body.a11y-highlight-links a {
     text-decoration: underline !important;
 }
 
+/* Fuente Legible */
 body.a11y-readable-font {
     font-family: 'Open Dyslexic', 'Arial', sans-serif !important;
     letter-spacing: 0.05em !important;
@@ -1149,6 +1320,7 @@ body.a11y-readable-font {
     line-height: 1.8 !important;
 }
 
+/* Pausar Animaciones */
 body.a11y-reduce-motion *,
 body.a11y-reduce-motion *::before,
 body.a11y-reduce-motion *::after {
@@ -1157,6 +1329,7 @@ body.a11y-reduce-motion *::after {
     scroll-behavior: auto !important;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
     .menu-toggle {
         display: flex;
@@ -1200,6 +1373,12 @@ body.a11y-reduce-motion *::after {
 
     .gallery-grid {
         grid-template-columns: 1fr;
+    }
+
+    .quick-a11y-btn {
+        bottom: 20px;
+        left: 20px;
+        padding: 10px 14px;
     }
 
     .whatsapp-btn-floating {

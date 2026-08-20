@@ -29,12 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       2. DESPLAZAMIENTO SUAVE (SMOOTH SCROLL) Y NAVEGACIÓN DENTRO DE LA PÁGINA
+       2. DESPLAZAMIENTO SUAVE (SMOOTH SCROLL) Y NAVEGACIÓN
        ========================================================================== */
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            if (targetId && targetId !== '#') {
+            if (targetId !== '#') {
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
                     e.preventDefault();
@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     lightboxImg.alt = img.alt;
                     lightboxCaption.textContent = captionText;
                     lightbox.removeAttribute('hidden');
-                    if (lightboxClose) lightboxClose.focus();
+                    lightboxClose.focus();
                     announceA11y(`Imagen ampliada: ${captionText}. Presione Escape para cerrar.`);
                 }
             });
@@ -101,99 +101,118 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ==========================================================================
-       4. GESTIÓN DINÁMICA DE TESTIMONIOS (PUBLICACIÓN LOCAL + APERTURA EN GMAIL WEB)
+       4. GESTIÓN DE TESTIMONIOS: PUBLICACIÓN EN PÁGINA + APERTURA EN GMAIL WEB
        ========================================================================== */
     const testimonialForm = document.getElementById('testimonialForm');
     const testimonialsContainer = document.getElementById('testimonialsContainer');
     const testiResponse = document.getElementById('testiResponse');
-    const STORAGE_KEY_TESTIMONIALS = 'novatec_user_testimonials';
 
-    function createTestimonialCard(name, ratingNum, comment) {
-        const stars = '★'.repeat(ratingNum) + '☆'.repeat(5 - ratingNum);
-        const card = document.createElement('article');
-        card.className = 'testimonial-card glass-card-inner';
-        card.innerHTML = `
-            <div class="testimonial-stars" aria-label="Calificación ${ratingNum} de 5 estrellas">${stars}</div>
-            <p class="testimonial-text">"${escapeHTML(comment)}"</p>
-            <h4 class="testimonial-author">— ${escapeHTML(name)}</h4>
-        `;
-        return card;
+    function getInitials(name) {
+        const parts = name.trim().split(' ');
+        if (parts.length >= 2) {
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+        return name.substring(0, 2).toUpperCase();
     }
 
     function loadSavedTestimonials() {
         if (!testimonialsContainer) return;
-        try {
-            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_TESTIMONIALS) || '[]');
-            saved.forEach(item => {
-                const card = createTestimonialCard(item.name, item.rating, item.comment);
-                testimonialsContainer.prepend(card);
-            });
-        } catch (err) {
-            console.error('Error al cargar testimonios guardados:', err);
+        const saved = localStorage.getItem('novatec_saved_testimonials');
+        if (saved) {
+            try {
+                const list = JSON.parse(saved);
+                list.forEach(data => {
+                    renderTestimonialCard(data, false);
+                });
+            } catch (err) {
+                console.error("Error al cargar testimonios guardados:", err);
+            }
         }
     }
 
-    loadSavedTestimonials();
+    function renderTestimonialCard(data, isNew = true) {
+        if (!testimonialsContainer) return;
 
-    if (testimonialForm && testimonialsContainer) {
+        const stars = '★'.repeat(data.rating) + '☆'.repeat(5 - data.rating);
+        const initials = getInitials(data.name);
+
+        const card = document.createElement('article');
+        card.className = 'testimonial-card glass-card-inner';
+        card.innerHTML = `
+            <div class="testimonial-header-row">
+                <div class="author-avatar gradient-1">${escapeHTML(initials)}</div>
+                <div class="author-meta">
+                    <h4 class="testimonial-author">${escapeHTML(data.name)}</h4>
+                    <span class="verified-badge">✔ Cliente Verificado</span>
+                </div>
+            </div>
+            <div class="testimonial-stars" aria-label="Calificación ${data.rating} de 5 estrellas">${stars}</div>
+            <p class="testimonial-text">"${escapeHTML(data.comment)}"</p>
+            <span class="testimonial-date">Publicado por el usuario</span>
+        `;
+
+        if (isNew) {
+            testimonialsContainer.prepend(card);
+        } else {
+            testimonialsContainer.appendChild(card);
+        }
+    }
+
+    if (testimonialForm) {
         testimonialForm.addEventListener('submit', (e) => {
             e.preventDefault();
 
-            const nameInput = document.getElementById('testiName');
-            const ratingInput = document.getElementById('testiRating');
-            const commentInput = document.getElementById('testiComment');
+            const name = document.getElementById('testiName').value.trim();
+            const ratingNum = parseInt(document.getElementById('testiRating').value);
+            const comment = document.getElementById('testiComment').value.trim();
 
-            const name = nameInput.value.trim();
-            const ratingNum = parseInt(ratingInput.value, 10);
-            const comment = commentInput.value.trim();
+            if (!name || !comment) return;
 
-            if (!name || !comment || isNaN(ratingNum)) return;
+            const newTestimonial = { name, rating: ratingNum, comment, date: new Date().toLocaleDateString() };
 
-            // 1. Mostrar testimonio de inmediato en pantalla
-            const card = createTestimonialCard(name, ratingNum, comment);
-            testimonialsContainer.prepend(card);
-
-            // 2. Guardar en localStorage
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_TESTIMONIALS) || '[]');
-                saved.push({ name, rating: ratingNum, comment });
-                localStorage.setItem(STORAGE_KEY_TESTIMONIALS, JSON.stringify(saved));
-            } catch (err) {
-                console.error('Error al guardar testimonio:', err);
+            // 1. Renderizar en pantalla y guardar en localStorage si existe el contenedor
+            if (testimonialsContainer) {
+                renderTestimonialCard(newTestimonial, true);
+                const saved = localStorage.getItem('novatec_saved_testimonials');
+                let list = saved ? JSON.parse(saved) : [];
+                list.unshift(newTestimonial);
+                localStorage.setItem('novatec_saved_testimonials', JSON.stringify(list));
             }
 
-            // 3. Abrir ventana de redacción de Gmail
-            const starsText = '★'.repeat(ratingNum) + '☆'.repeat(5 - ratingNum) + ` (${ratingNum}/5)`;
-            const subject = encodeURIComponent(`Nuevo Testimonio de Cliente - ${name}`);
-            const body = encodeURIComponent(
-                `Hola equipo de Novatec AyR,\n\n` +
-                `Deseo compartir mi experiencia y testimonio sobre el servicio técnico:\n\n` +
-                `👤 Cliente: ${name}\n` +
-                `⭐ Calificación: ${starsText}\n` +
-                `💬 Testimonio:\n${comment}\n\n` +
-                `---\nEnviado desde el sitio web de Novatec AyR`
-            );
+            // 2. Construir enlace directo a GMAIL WEB (redactar nuevo mensaje)
+            const recipient = 'erbr2018@gmail.com';
+            const subject = `Nuevo Testimonio para Novatec AyR - ${name}`;
+            const body = `Nombre: ${name}\nCalificación: ${ratingNum} de 5 estrellas\n\nOpinión / Testimonio:\n${comment}`;
 
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=erbr2018@gmail.com&su=${subject}&body=${body}`;
-            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
+            // 3. Abrir ventana emergente/pestaña nueva en Gmail Web
+            window.open(gmailUrl, '_blank');
+
+            // 4. Feedback en la página
             if (testiResponse) {
                 testiResponse.hidden = false;
                 testiResponse.style.marginTop = '15px';
-                testiResponse.style.padding = '12px';
+                testiResponse.style.padding = '14px';
                 testiResponse.style.borderRadius = '8px';
                 testiResponse.style.background = 'rgba(16, 185, 129, 0.15)';
                 testiResponse.style.border = '1px solid rgba(16, 185, 129, 0.4)';
                 testiResponse.style.color = '#0b2545';
-                testiResponse.style.fontWeight = 'bold';
-                testiResponse.textContent = '¡Tu opinión se ha publicado en el sitio y se ha abierto Gmail para completar el envío!';
+                testiResponse.innerHTML = `
+                    ✅ ¡Gracias por tu opinión, <strong>${escapeHTML(name)}</strong>! Tu testimonio fue publicado en la página y se ha abierto una nueva ventana en <strong>Gmail Web</strong> para notificar a erbr2018@gmail.com.<br><br>
+                    <small>¿No se abrió la ventana de Gmail? <a href="${gmailUrl}" target="_blank" rel="noopener" style="color:#0066ff; font-weight:bold; text-decoration:underline;">Haz clic aquí para abrir Gmail Web</a> o <a href="${mailtoUrl}" style="color:#0066ff; font-weight:bold; text-decoration:underline;">usa tu aplicación de correo tradicional</a>.</small>
+                `;
             }
 
             testimonialForm.reset();
-            announceA11y('Testimonio publicado en la web y ventana de Gmail abierta.');
+            announceA11y('Se abrió una nueva ventana en Gmail Web para enviar tu testimonio.');
         });
+
+        loadSavedTestimonials();
     }
 
+    /* Función para prevenir inyección de código mediante escape de caracteres */
     function escapeHTML(str) {
         return str.replace(/[&<>'"]/g, 
             tag => ({
@@ -221,38 +240,36 @@ document.addEventListener('DOMContentLoaded', () => {
             const phone = document.getElementById('phone').value.trim();
             const message = document.getElementById('message').value.trim();
 
-            const subject = encodeURIComponent(`Consulta de Servicio Técnico - ${name}`);
-            const body = encodeURIComponent(
-                `Hola equipo de Novatec AyR,\n\n` +
-                `Solicito información / soporte para el siguiente requerimiento:\n\n` +
-                `👤 Nombre: ${name}\n` +
-                `✉️ Correo de contacto: ${email}\n` +
-                `📞 Teléfono / Celular: ${phone || 'No especificado'}\n\n` +
-                `📌 Detalle de la consulta / Problema:\n${message}\n\n` +
-                `---\nEnviado desde el portal web de Novatec AyR`
-            );
+            const recipient = 'erbr2018@gmail.com';
+            const subject = `Consulta de Servicio Técnico - ${name}`;
+            const body = `Nombre: ${name}\nCorreo: ${email}\nTeléfono: ${phone}\n\nMensaje / Detalles de la Consulta:\n${message}`;
 
-            // Apertura directa en el compositor web de Gmail
-            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=erbr2018@gmail.com&su=${subject}&body=${body}`;
-            window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+            // Construir enlace directo a Gmail Web (Redactar Correo)
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+            // Abrir pestaña/ventana de Gmail Web en nueva ventana
+            window.open(gmailUrl, '_blank');
 
             if (formResponse) {
                 formResponse.hidden = false;
                 formResponse.style.marginTop = '15px';
-                formResponse.style.padding = '12px';
+                formResponse.style.padding = '14px';
                 formResponse.style.borderRadius = '8px';
                 formResponse.style.background = 'rgba(16, 185, 129, 0.15)';
                 formResponse.style.border = '1px solid rgba(16, 185, 129, 0.4)';
                 formResponse.style.color = '#0b2545';
-                formResponse.style.fontWeight = 'bold';
-                formResponse.textContent = 'Se ha abierto la ventana de redacción de Gmail con los datos de tu consulta. ¡Gracias por contactar a Novatec AyR!';
-                announceA11y('Ventana de Gmail abierta para enviar tu consulta.');
+                formResponse.innerHTML = `
+                    ✅ ¡Gracias por escribirnos, <strong>${escapeHTML(name)}</strong>! Se ha abierto una pestaña en <strong>Gmail Web</strong> con los datos listos para enviar a erbr2018@gmail.com.<br><br>
+                    <small>¿No se abrió automáticamente Gmail? <a href="${gmailUrl}" target="_blank" rel="noopener" style="color:#0066ff; font-weight:bold; text-decoration:underline;">Haz clic aquí para abrir Gmail Web</a> o <a href="${mailtoUrl}" style="color:#0066ff; font-weight:bold; text-decoration:underline;">usar correo tradicional</a>.</small>
+                `;
+                announceA11y('Pestaña de Gmail Web abierta para enviar tu consulta.');
             }
         });
     }
 
     /* ==========================================================================
-       6. CONTROLADOR DE ACCESIBILIDAD (A11Y) CON LOCALSTORAGE
+       6. CONTROLADOR DE ACCESIBILIDAD (A11Y) CON PERSISTENCIA EN LOCALSTORAGE
        ========================================================================== */
     const announcer = document.getElementById('a11y-status-announcer');
     let currentScale = 1.0;
@@ -287,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnTextDecrease) btnTextDecrease.addEventListener('click', () => setFontScale(currentScale - STEP_SCALE));
     if (btnTextReset) btnTextReset.addEventListener('click', () => setFontScale(1.0));
 
-    // B. Modos de Contraste
+    // B. Modos de Contraste (Normal, Alto Contraste, Modo Oscuro)
     const btnContrastNormal = document.getElementById('a11y-contrast-normal');
     const btnContrastHigh = document.getElementById('a11y-contrast-high');
     const btnContrastDark = document.getElementById('a11y-contrast-dark');
@@ -346,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (btnToggleLinks) btnToggleLinks.addEventListener('click', () => toggleHighlightLinks());
 
-    // D. Fuente Legible
+    // D. Fuente Legible / Dislexia
     const btnToggleFont = document.getElementById('a11y-toggle-font');
     function toggleReadableFont(notify = true) {
         const isActive = document.body.classList.toggle('a11y-readable-font');
@@ -361,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (btnToggleFont) btnToggleFont.addEventListener('click', () => toggleReadableFont());
 
-    // E. Pausar Animaciones
+    // E. Pausar Animaciones / Reducir Movimiento
     const btnToggleAnimations = document.getElementById('a11y-toggle-animations');
     function toggleReduceMotion(notify = true) {
         const isActive = document.body.classList.toggle('a11y-reduce-motion');
@@ -397,7 +414,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // G. Cargar Preferencias Guardadas
+    // G. Botón Rápido Flotante para Saltar al Menú A11y
+    const quickA11yToggle = document.getElementById('quickA11yToggle');
+    if (quickA11yToggle) {
+        quickA11yToggle.addEventListener('click', () => {
+            const a11ySection = document.getElementById('accesibilidad');
+            if (a11ySection) {
+                a11ySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                a11ySection.setAttribute('tabindex', '-1');
+                a11ySection.focus({ preventScroll: true });
+                announceA11y('Navegado al menú de accesibilidad al final de la página.');
+            }
+        });
+    }
+
+    // H. Cargar Preferencias Guardadas en localStorage
     function loadSavedA11yPreferences() {
         const savedScale = localStorage.getItem('a11y_font_scale');
         if (savedScale) setFontScale(parseFloat(savedScale), false);

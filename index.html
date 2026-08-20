@@ -21,7 +21,7 @@
     <!-- Menú de Navegación Superior Dinámico con Transparencia Glassmorphism -->
     <header class="main-header" id="header">
         <div class="header-container">
-            <a href="index.html#inicio" class="logo-area" aria-label="Ir al inicio de Novatec AyR">
+            <a href="#inicio" class="logo-area" aria-label="Ir al inicio de Novatec AyR">
                 <div class="logo-wrap">
                     <img src="logo.png" alt="Logo de Novatec AyR - Reparación de Computadoras" class="logo-img">
                 </div>
@@ -44,9 +44,10 @@
                     <li><a href="#evidencias">Evidencias</a></li>
                     <li><a href="testimonios.html">Testimonios</a></li>
                     <li><a href="#contacto" class="nav-cta">Cotizar Ahora</a></li>
+                    <!-- Enlace y Botón de ir al Menú de Accesibilidad ubicado al final del menú de navegación -->
                     <li>
                         <a href="#accesibilidad" class="nav-a11y-btn">
-                            <span aria-hidden="true">♿</span> Menú de Accesibilidad
+                            <span aria-hidden="true">♿</span> Ir al Menú de Accesibilidad (Al Final)
                         </a>
                     </li>
                 </ul>
@@ -64,7 +65,6 @@
             <div class="hero-buttons">
                 <a href="#contacto" class="btn btn-primary">Solicitar Soporte Técnico</a>
                 <a href="#evidencias" class="btn btn-secondary">Ver Galería de Trabajos</a>
-                <a href="testimonios.html" class="btn btn-secondary">⭐ Ver Testimonios</a>
             </div>
         </div>
     </section>
@@ -135,7 +135,7 @@
             </div>
         </section>
 
-        <!-- Evidencias y Galería de Imágenes -->
+        <!-- Evidencias y Galería de Imágenes Mejorada con Transparencias -->
         <section class="media-section glass-card" id="evidencias" aria-labelledby="media-title">
             <div class="section-header text-center">
                 <h2 id="media-title">Evidencias de Nuestro Servicio Técnico</h2>
@@ -143,7 +143,9 @@
                 <div class="title-underline margin-auto"></div>
             </div>
             
+            <!-- Grid de Galería Fotográfica Profesional con Cristal/Transparencia -->
             <div class="gallery-grid">
+                
                 <figure class="gallery-item glass-image-card">
                     <div class="gallery-img-container">
                         <img src="computadora.jpg" alt="Mantenimiento de PC de escritorio con gabinete abierto mostrando componentes limpios y organizados." loading="lazy" class="gallery-img">
@@ -171,8 +173,10 @@
                         <p>Verificación de activación permanente en Windows Professional tras una instalación limpia sin errores.</p>
                     </figcaption>
                 </figure>
+
             </div>
 
+            <!-- Videos Referenciales -->
             <div class="videos-container glass-card-inner">
                 <h3>🎥 Videos Referenciales de Nuestros Trabajos</h3>
                 <ul class="video-list">
@@ -198,15 +202,45 @@
             </div>
         </section>
 
-        <!-- Bloque Destacado de Invitación a Testimonios -->
-        <section class="testimonials-cta-section glass-card text-center" aria-labelledby="cta-testimonios-title">
-            <div class="section-header">
-                <h2 id="cta-testimonios-title">⭐ Experiencias de Nuestros Clientes</h2>
-                <p class="section-subtitle">Conoce las valoraciones y comentarios de las personas que confían en nuestro servicio técnico profesional.</p>
+        <!-- Tarjeta de Resumen de Testimonios (Enlace a testimonios.html) -->
+        <section class="testimonials-preview-section glass-card" id="testimonios" aria-labelledby="testimonials-preview-title">
+            <div class="section-header text-center">
+                <h2 id="testimonials-preview-title">Testimonios y Experiencias de Clientes</h2>
+                <p class="section-subtitle">Conoce las opiniones de quienes respaldan la calidad y honestidad de Novatec AyR</p>
                 <div class="title-underline margin-auto"></div>
             </div>
-            <p style="margin-bottom: 24px; color: var(--text-secondary);">Descubre opiniones reales y déjanos tu propia experiencia sobre el mantenimiento y soporte de tus equipos informáticos.</p>
-            <a href="testimonios.html" class="btn btn-primary">Ver Todos los Testimonios y Dejar Opinión</a>
+
+            <div class="testimonials-preview-grid">
+                <article class="testimonial-card glass-card-inner">
+                    <div class="testimonial-header-row">
+                        <div class="author-avatar gradient-1">CM</div>
+                        <div class="author-meta">
+                            <h4 class="testimonial-author">Carlos M.</h4>
+                            <span class="verified-badge">✔ Cliente Verificado</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars" aria-label="Calificación 5 de 5 estrellas">★★★★★</div>
+                    <p class="testimonial-text">"Excelente servicio. Dejé mi laptop para mantenimiento preventivo y formateo, y me la devolvieron rápido y funcionando súper veloz."</p>
+                </article>
+
+                <article class="testimonial-card glass-card-inner">
+                    <div class="testimonial-header-row">
+                        <div class="author-avatar gradient-2">AR</div>
+                        <div class="author-meta">
+                            <h4 class="testimonial-author">Ana Lucía R.</h4>
+                            <span class="verified-badge">✔ Cliente Verificado</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars" aria-label="Calificación 5 de 5 estrellas">★★★★★</div>
+                    <p class="testimonial-text">"El soporte remoto asistido con lector de pantalla fue impecable y muy profesional. Totalmente recomendado."</p>
+                </article>
+            </div>
+
+            <div class="text-center margin-top-30">
+                <a href="testimonios.html" class="btn btn-primary btn-large">
+                    💬 Ver Todos los Testimonios y Dejar Opinión →
+                </a>
+            </div>
         </section>
 
         <!-- Sección de Contacto -->
@@ -266,7 +300,13 @@
             </div>
         </section>
 
-        <!-- Menú de Accesibilidad (A11y) -->
+        <!-- Botón de WhatsApp Flotante con Accesibilidad -->
+        <a href="https://wa.me/51967371882" class="whatsapp-btn-floating" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp a Novatec AyR (Abre chat externo)">
+            <span class="wa-chat-icon" aria-hidden="true">💬</span>
+            <span class="wa-tooltip">¡Escríbenos por WhatsApp!</span>
+        </a>
+
+        <!-- MENÚ DE ACCESIBILIDAD (A11Y) -->
         <section class="a11y-section glass-card" id="accesibilidad" aria-labelledby="a11y-title">
             <div class="a11y-header">
                 <div class="a11y-title-wrap">
@@ -277,7 +317,6 @@
             </div>
 
             <div class="a11y-controls-grid" role="region" aria-label="Controles de accesibilidad">
-                
                 <div class="a11y-card">
                     <span class="a11y-label">🔤 Tamaño del Texto</span>
                     <div class="a11y-btn-group">
@@ -311,7 +350,6 @@
                         <button type="button" id="a11y-reset-all" class="a11y-btn btn-danger" aria-label="Restablecer todos los ajustes de accesibilidad">Restablecer Todo</button>
                     </div>
                 </div>
-
             </div>
             
             <div id="a11y-status-announcer" class="sr-only" aria-live="polite"></div>
@@ -319,7 +357,7 @@
 
     </main>
 
-    <!-- Modal Lightbox Transparente para Galería de Imágenes -->
+    <!-- Modal Lightbox Transparente -->
     <div id="imageLightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Visor de imagen ampliada" hidden>
         <div class="lightbox-content glass-lightbox">
             <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor de imagen">&times;</button>
@@ -330,20 +368,17 @@
         </div>
     </div>
 
-    <!-- Botón de WhatsApp Flotante -->
-    <a href="https://wa.me/51967371882" class="whatsapp-btn-floating" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp a Novatec AyR (Abre chat externo)">
-        <span class="wa-chat-icon" aria-hidden="true">💬</span>
-        <span class="wa-tooltip">¡Escríbenos por WhatsApp!</span>
-    </a>
+    <!-- Botón rápido flotante A11y -->
+    <button type="button" id="quickA11yToggle" class="quick-a11y-btn" aria-label="Ir al menú de accesibilidad al final de la página" title="Menú de Accesibilidad (A11y)">
+        ♿ <span class="quick-a11y-text">A11y</span>
+    </button>
 
+    <!-- Pie de Página -->
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-info">
                 <p>&copy; 2026 <strong>NOVATEC AyR</strong>. Todos los derechos reservados. Callao, Perú.</p>
                 <p class="footer-subtext">Soporte Técnico de Computadoras, Laptops y Soluciones Accesibles.</p>
-            </div>
-            <div class="footer-a11y-link">
-                <a href="#accesibilidad">Ir al Menú de Accesibilidad</a>
             </div>
         </div>
     </footer>
